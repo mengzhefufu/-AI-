@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useCallback } from "react";
+import { useState, useRef } from "react";
 import { useStore } from "@/lib/store";
 
 export default function VideoSection() {
@@ -93,9 +93,10 @@ export default function VideoSection() {
       const resultUrl = await poll();
       dispatch({ type: "SET_VIDEO_URL", payload: resultUrl });
       setStatusText("视频生成完成！");
-    } catch (err: any) {
+    } catch (err: unknown) {
+        const error = err as Error;
       console.error("Video generation failed:", err);
-      setStatusText(`生成失败: ${err.message}`);
+      setStatusText(`生成失败: ${error.message}`);
     } finally {
       setGenerating(false);
     }

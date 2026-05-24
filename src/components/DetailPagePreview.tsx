@@ -73,7 +73,7 @@ const MODULE_LABELS: Record<string, string> = {
 
 export default function DetailPagePreview() {
   const { data, dispatch } = useStore();
-  const { detailConfig, productInfo, sceneImages } = data;
+  const { detailConfig, sceneImages } = data;
   const [dragIdx, setDragIdx] = useState<number | null>(null);
 
   const currentPlatform = PLATFORMS.find((p) => p.value === detailConfig.platform)!;

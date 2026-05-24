@@ -113,8 +113,9 @@ export default function GeneratingOverlay() {
 
           const analysisResult = await analysisRes.json();
           analysisImageUrl = analysisResult.imageUrl;
-        } catch (analysisErr: any) {
-          console.error("分析图生成失败，回退使用头图:", analysisErr.message);
+        } catch (analysisErr: unknown) {
+          const err = analysisErr as Error;
+          console.error("分析图生成失败，回退使用头图:", err.message);
           setStatusText("分析图生成失败，使用头图作为替代...");
         }
 
@@ -175,9 +176,10 @@ export default function GeneratingOverlay() {
 
         await new Promise((r) => setTimeout(r, 600));
         dispatch({ type: "SET_STATE", payload: "result" });
-      } catch (err: any) {
-        console.error("Generation failed:", err);
-        setError(err.message || "生成失败");
+      } catch (err: unknown) {
+        const error = err as Error;
+        console.error("Generation failed:", error);
+        setError(error.message || "生成失败");
 
         // Fallback to mock data after showing error briefly
         setTimeout(() => {

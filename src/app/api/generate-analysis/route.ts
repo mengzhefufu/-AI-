@@ -121,7 +121,8 @@ export async function POST(req: NextRequest) {
     console.log("分析图生成成功:", imageUrl.slice(0, 120) + "...");
     return NextResponse.json({ imageUrl });
 
-  } catch (error: any) {
+  } catch (err: unknown) {
+    const error = err as Error;
     console.error("Analysis generation error:", error);
     return NextResponse.json(
       { error: error.message || "分析图生成失败" },

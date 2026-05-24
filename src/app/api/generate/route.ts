@@ -5,34 +5,6 @@ import path from "path";
 const DASHSCOPE_API_KEY = process.env.DASHSCOPE_API_KEY;
 const DASHSCOPE_BASE = "https://dashscope.aliyuncs.com/api/v1";
 
-// Prompt mappings for each creative preset
-const SCENE_PROMPTS: Record<string, string> = {
-  轻奢主卧:
-    "轻奢风格主卧，天鹅绒床头板，床头柜上水晶台灯散发暖光，落地米色窗帘，暖金色调氛围",
-  极简次卧:
-    "极简北欧风格次卧，白色墙面，浅橡木地板，白色床头柜上简约陶瓷花瓶，纯白纱帘，自然日光充盈",
-  日式民宿:
-    "日式侘寂风民宿卧室，浅色实木地台床，纸质吊灯，矮床头柜上摆放陶瓷茶具，柔和的晨光透过障子纸窗洒入",
-};
-
-const COMPOSITION_PROMPTS: Record<string, string> = {
-  居中平铺:
-    "相机正对床铺居中构图，被套平整展开覆盖床面，两只枕套整齐排列于床头，画面左右对称",
-  斜角透视:
-    "45度角俯拍透视构图，从床尾上方拍摄，展现床品从床头到床尾的垂坠感和空间层次，画面有纵深感",
-  近景特写:
-    "近距离特写构图，聚焦于枕套和被套上半部分，突出面料纹理、印花细节和织物光泽，浅景深虚化背景",
-};
-
-const LIGHTING_PROMPTS: Record<string, string> = {
-  柔窗侧光:
-    "柔和的窗光从侧面照入，在面料褶皱处形成自然的高光与阴影过渡，立体感强",
-  暖灯氛围:
-    "台灯暖黄色光芒为主光源，营造温馨舒适的入睡氛围，光影柔和温暖",
-  晨光洒入:
-    "清晨明亮的日光从窗户斜射入室，光线通透清新，在被套上形成清晰的光影交界",
-};
-
 const STYLE_PROMPTS: Record<string, string> = {
   轻奢典雅:
     "轻奢典雅风格，金色点缀细节，高级质感面料光泽，华丽精致的酒店式美学",
@@ -157,7 +129,8 @@ export async function POST(req: NextRequest) {
     console.log("生成成功:", imageUrl.slice(0, 120) + "...");
     return NextResponse.json({ imageUrl });
 
-  } catch (error: any) {
+  } catch (err: unknown) {
+    const error = err as Error;
     console.error("Generation error:", error);
     return NextResponse.json(
       { error: error.message || "生成失败" },

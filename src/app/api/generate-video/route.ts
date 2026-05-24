@@ -42,7 +42,7 @@ export async function GET(req: NextRequest) {
     }
 
     return NextResponse.json({ status: status || "PENDING" as const });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("GET task status error:", error);
     return NextResponse.json({ status: "PENDING" as const });
   }
@@ -129,7 +129,8 @@ export async function POST(req: NextRequest) {
     console.log(`任务已提交，task_id: ${taskId}`);
     return NextResponse.json({ taskId });
 
-  } catch (error: any) {
+  } catch (err: unknown) {
+    const error = err as Error;
     console.error("Video generation error:", error);
     return NextResponse.json(
       { error: error.message || "视频生成失败" },

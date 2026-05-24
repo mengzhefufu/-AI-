@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useReducer, type Dispatch } from "react";
 import type { AppData, ProductInfo, SceneImage, DetailImageItem, PlatformCopy, DetailPageConfig, VideoConfig, ExportConfig, HistoryRecord, Platform } from "./types";
-import { PLATFORM_COPY, DETAIL_MODULES, DEFAULT_SUBTITLES } from "./mockData";
+import { DETAIL_MODULES, DEFAULT_SUBTITLES } from "./mockData";
 
 const initialProductInfo: ProductInfo = {
   name: "",
